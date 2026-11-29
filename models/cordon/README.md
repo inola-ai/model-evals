@@ -85,6 +85,6 @@ publication requires a maintainer (Actions disabled, upstream PR #7) — not a p
 ## Where this lives
 
 - Model docs and API reference: [inola.ai/docs/models/cordon](https://inola.ai/docs/models/cordon/)
-- Quality page on the website: [cordon-benchmarks](https://inola.ai/docs/models/cordon-benchmarks/) (built from this file)
+- Quality page on the website: pending deploy (this README is the source; the inola.ai page is not live yet)
 - Weights and model cards: [huggingface.co/inola-ai](https://huggingface.co/inola-ai)
 - Context window 32768 tokens; pricing and limits: [docs](https://inola.ai/docs/models/cordon/).
