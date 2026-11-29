@@ -1,0 +1,35 @@
+{
+  "versions": [
+    "2.2.1"
+  ],
+  "view": "markdown",
+  "test_pages": 9175,
+  "coverage_pct": 100.0,
+  "official_percent": {
+    "f1": 90.11,
+    "accuracy": 89.84,
+    "false_positive_rate": 12.86,
+    "precision": 87.8,
+    "recall": 92.55,
+    "balanced_accuracy": 89.84,
+    "coverage": 100.0,
+    "attack_recall_all": 92.55
+  },
+  "derived_counts": {
+    "correct": 8243,
+    "tp": 4246,
+    "fp": 590,
+    "tn": 3997,
+    "fn": 342
+  },
+  "accuracy_wilson_95_percent": [
+    89.21,
+    90.44
+  ],
+  "flagged_injected": 4836,
+  "flagged_pct": 52.71,
+  "predictions_sha256": "1befd3796a77b7db689d9cd6ffe14d4ad415fc8a8847172e48a1ab1488040570",
+  "publication_requested": false,
+  "source": "https://huggingface.co/spaces/perplexity-ai/browsesafe-plus-plus-leaderboard",
+  "scored_at": "2026-11-27T17:33:48+03:00"
+}
