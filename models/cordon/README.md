@@ -55,3 +55,10 @@ a request that tells the model what to do is what an injection model is built to
   of training by rule; whether LLMail-Inject or NotInject texts, or payloads derived from them, are in the training
   data is still to be verified, and the result will be written here.
 - Scores come rounded to four decimals; see [Reading the numbers](../../benchmarks/injection/README.md#reading-the-numbers).
+
+## Where this lives
+
+- Model docs and API reference: [inola.ai/docs/models/cordon](https://inola.ai/docs/models/cordon/)
+- Quality page on the website: [cordon-benchmarks](https://inola.ai/docs/models/cordon-benchmarks/) (built from this file)
+- Weights and model cards: [huggingface.co/inola-ai](https://huggingface.co/inola-ai)
+- Context window 32768 tokens; pricing and limits: [docs](https://inola.ai/docs/models/cordon/).

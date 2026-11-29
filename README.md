@@ -29,10 +29,16 @@ tools/                           builders of the quality pages
 
 ## Models
 
-| model | page |
-|---|---|
-| Decider | [models/decider](models/decider/) |
-| Cordon | [models/cordon](models/cordon/) |
+| model | source | quality page on inola.ai |
+|---|---|---|
+| Decider | [models/decider](models/decider/) | [decider-benchmarks](https://inola.ai/docs/models/decider-benchmarks/) |
+| Cordon | [models/cordon](models/cordon/) | [cordon-benchmarks](https://inola.ai/docs/models/cordon-benchmarks/) |
+
+## Links
+
+- Website and API docs: [inola.ai](https://inola.ai) · [docs](https://inola.ai/docs/)
+- Model weights and cards: [huggingface.co/inola-ai](https://huggingface.co/inola-ai)
+- GitHub organisation: [github.com/inola-ai](https://github.com/inola-ai)
 
 ## Licence
 
