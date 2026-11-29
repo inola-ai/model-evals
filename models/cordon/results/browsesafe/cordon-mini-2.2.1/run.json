@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-28",
+  "model": "Inola Cordon mini",
+  "version": "2.2.1",
+  "harness": "benchmarks/injection (self-contained loader for this set pending port)",
+  "software": {
+    "python": "3.12.3"
+  },
+  "training_overlap": "not checked yet: whether texts of this set occur in the training data of 2.2.1 is not verified; the page says so beside the numbers",
+  "how_called": "public API https://api.inola.ai: 9,175 markdown test pages through the Batch API (9 batches), one too_long page recovered in three overlapping windows online; model cordon-mini, version 2.2.1 pinned",
+  "command": "see benchmarks/injection/README.md (Leaderboard runs); self-contained loader pending",
+  "data": "perplexity-ai/BrowseSafe++ @ 7674843074bf3b36c0a0209dfd06e03cf47743dd, markdown test split, 9,175 pages, ID and full-text SHA-256 checked against local inputs",
+  "billed": {
+    "batch_input_tokens": 45887109,
+    "online_retry_input_tokens": 37722,
+    "est_batch_cost_eur": 0.6883
+  },
+  "leaderboard_status": "private score on the Perplexity Space (publication_requested=false); public submission planned 2026-12-04. Not a public row yet."
+}

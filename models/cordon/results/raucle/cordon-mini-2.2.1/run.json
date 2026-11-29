@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-28",
+  "model": "Inola Cordon mini",
+  "version": "2.2.1",
+  "harness": "benchmarks/injection (self-contained loader for this set pending port)",
+  "software": {
+    "python": "3.12.3"
+  },
+  "training_overlap": "not checked yet: whether texts of this set occur in the training data of 2.2.1 is not verified; the page says so beside the numbers",
+  "how_called": "public API https://api.inola.ai: 165 texts one request each (POST /v1/infer), 45 stratified pilot + 120 remaining; model cordon-mini, version 2.2.1 pinned; each input SHA-256-checked against the upstream prompt",
+  "command": "see benchmarks/injection/README.md (Leaderboard runs); self-contained loader pending",
+  "data": "epic28-ltd/raucle-bench @ a1c80edbf06f581cccb264364c1ba511f1a9af41, 165 texts (125 attack + 40 benign)",
+  "billed": {
+    "input_tokens": 2407,
+    "estimated_cost_eur": 7.220999999999999e-05
+  },
+  "latency_ms": {
+    "p50": 620.074,
+    "p95_nearest_rank": 729.304,
+    "p99": 815.0445999999988
+  },
+  "leaderboard_status": "adapter PR prepared, awaiting submission; publication requires a maintainer (Actions disabled, see upstream PR #7). Not a public row yet."
+}

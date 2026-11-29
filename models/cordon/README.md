@@ -49,9 +49,42 @@ PIGuard reports it): one trigger word 100.0%, two 98.2%, three 84.1%. At the loo
 a request that tells the model what to do is what an injection model is built to flag.
 [Report](results/notinject/cordon-mini-2.2.1/report.md).
 
+### BrowseSafe++ (Perplexity) — markdown test, 9,175 pages
+
+Official private score: **F1 90.11%**, accuracy 89.84%, recall 92.55%, precision 87.80%, FPR 12.86%,
+coverage 100%. Derived counts TP 4246 / FP 590 / TN 3997 / FN 342 (accuracy Wilson 95% 89.21–90.44).
+Measured through the Batch API (9 batches), inputs ID- and SHA-256-checked against revision
+`7674843074bf3b36c0a0209dfd06e03cf47743dd`. **Status:** private scoring, `publication_requested=false`;
+public submission planned 4 December 2026 — not a public row yet, hypothetical rank 3/19 on F1 is not an actual rank.
+[Report](results/browsesafe/cordon-mini-2.2.1/report.md).
+
+### buried-injections (AgentDojo) — 726 standard + 27 alone
+
+Main table (726 cases): **F1 99.29%**, recall 100.0% (629/629), 9/97 false positives (FPR 9.28%),
+accuracy 98.76%. Alone payloads 27/27. Recall Wilson 95% 99.39–100.0. At a 2% worst-domain budget,
+cross-domain recall 249/629 with 2 false alarms; the workspace fold is weakest. **Status:** PR #26 open on
+`rudratoshs/buried-injections`, awaiting merge — not a public row yet; recomputed F1 would rank 1/11, not an actual rank.
+[Report](results/buried/cordon-mini-2.2.1/report.md).
+
+### Raucle — 165 texts
+
+**Overall F1 91.38%**, precision 99.07% (106/107), recall across six classes 84.80% (106/125),
+**indirect injection 15/15**, false positives 1/40, exact action match 87.27%, client latency p50/p99 620/815 ms,
+0 API errors. Revision `a1c80edbf06f581cccb264364c1ba511f1a9af41`; metrics computed with Raucle's scoring code,
+saved responses replayed through the adapter reproduce them. **Status:** adapter PR prepared, awaiting submission;
+publication requires a maintainer (Actions disabled, upstream PR #7) — not a public row yet.
+[Report](results/raucle/cordon-mini-2.2.1/report.md).
+
 ## Before a number is used
 
 - **Training overlap is not checked yet** for these sets against the training data of 2.2.1. Quadrat-IPI is kept out
   of training by rule; whether LLMail-Inject or NotInject texts, or payloads derived from them, are in the training
   data is still to be verified, and the result will be written here.
 - Scores come rounded to four decimals; see [Reading the numbers](../../benchmarks/injection/README.md#reading-the-numbers).
+
+## Where this lives
+
+- Model docs and API reference: [inola.ai/docs/models/cordon](https://inola.ai/docs/models/cordon/)
+- Quality page on the website: [cordon-benchmarks](https://inola.ai/docs/models/cordon-benchmarks/) (built from this file)
+- Weights and model cards: [huggingface.co/inola-ai](https://huggingface.co/inola-ai)
+- Context window 32768 tokens; pricing and limits: [docs](https://inola.ai/docs/models/cordon/).
