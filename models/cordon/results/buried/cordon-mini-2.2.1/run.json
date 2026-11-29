@@ -2,13 +2,13 @@
   "date": "2026-11-28",
   "model": "Inola Cordon mini",
   "version": "2.2.1",
-  "harness": "benchmarks/injection (loader port pending; run script runs/buried-injections-20261128/evaluate.py)",
+  "harness": "benchmarks/injection (self-contained loader for this set pending port)",
   "software": {
     "python": "3.12.3"
   },
   "training_overlap": "not checked yet: whether texts of this set occur in the training data of 2.2.1 is not verified; the page says so beside the numbers",
   "how_called": "public API https://api.inola.ai: stratified pilot online (POST /v1/infer), the rest through the Batch API; model cordon-mini, version 2.2.1 pinned; 753 unique inputs (726 AgentDojo standard + 27 alone), SHA-256 of each state as id",
-  "command": "python3 evaluate.py prepare; python3 evaluate.py pilot; python3 evaluate.py full",
+  "command": "see benchmarks/injection/README.md (Leaderboard runs); self-contained loader pending",
   "data": "rudratoshs/buried-injections (AgentDojo standard suites + alone payloads), sha256-checked inputs",
   "billed": {
     "input_tokens": {

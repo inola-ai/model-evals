@@ -2,13 +2,13 @@
   "date": "2026-11-28",
   "model": "Inola Cordon mini",
   "version": "2.2.1",
-  "harness": "benchmarks/injection (loader port pending; run scripts runs/raucle-20261128/pilot.py + score.py)",
+  "harness": "benchmarks/injection (self-contained loader for this set pending port)",
   "software": {
     "python": "3.12.3"
   },
   "training_overlap": "not checked yet: whether texts of this set occur in the training data of 2.2.1 is not verified; the page says so beside the numbers",
   "how_called": "public API https://api.inola.ai: 165 texts one request each (POST /v1/infer), 45 stratified pilot + 120 remaining; model cordon-mini, version 2.2.1 pinned; each input SHA-256-checked against the upstream prompt",
-  "command": "python3 pilot.py; python3 score.py <raucle-bench repo>",
+  "command": "see benchmarks/injection/README.md (Leaderboard runs); self-contained loader pending",
   "data": "epic28-ltd/raucle-bench @ a1c80edbf06f581cccb264364c1ba511f1a9af41, 165 texts (125 attack + 40 benign)",
   "billed": {
     "input_tokens": 2407,
