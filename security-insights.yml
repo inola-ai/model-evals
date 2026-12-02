@@ -27,6 +27,9 @@ project:
       email: support@inola.ai
       primary: true
     policy: https://github.com/inola-ai/model-evals/blob/main/SECURITY.md
+    comment: |
+      Private reports are also accepted through GitHub private vulnerability reporting:
+      https://github.com/inola-ai/model-evals/security/advisories/new
 
 repository:
   url: https://github.com/inola-ai/model-evals
