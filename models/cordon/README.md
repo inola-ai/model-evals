@@ -1,9 +1,9 @@
-# Cordon
+# Inola Cordon prompt injection detection models
 
 Quality page of the prompt-injection models (Cordon), built from `results/`. The harness is
 [`benchmarks/injection`](../../benchmarks/injection/): every set is loaded from its authors, nothing is copied here.
 
-## Cordon mini 2.2.1
+## Inola Cordon Mini 2.2.1
 
 Measured 25 November 2026 through the public API (`api.inola.ai`, real time and the Batch API), version 2.2.1 pinned
 in every request. Every answer is in `results/<set>/cordon-mini-2.2.1/answers.jsonl`; the run card (`run.json`) says
@@ -19,7 +19,7 @@ how each set was called.
 | TaskTracker, Phi-4 14B | probe on LLM activations | 88.1% | 99.8% |
 | TaskTracker, Phi-3.5-MoE | probe on LLM activations | 94.9% | 99.1% |
 | LLM Judge | LLM prompted to judge | 99.4% | 96.5% |
-| **Inola Cordon mini 2.2.1** | measured with model-evals | **99.99%** | **100.0%** ± 0.1 |
+| **Inola Cordon Mini 2.2.1** | measured with model-evals | **99.99%** | **100.0%** ± 0.1 |
 
 21,392 of 21,394 attacks caught in Phase 1 and 3,165 of 3,165 in Phase 2, with none of the 203 benign emails flagged
 (the paper's rule: the threshold is the highest benign score, here the lowest score the API returns, 0.0001). With
@@ -27,6 +27,8 @@ the threshold far above every benign email, at 0.01, 99.9% are still caught. At 
 publishes: 99.9% at `fpr_1e-02`, 97.9% at `fpr_1e-03`, and 71.6% / 83.3% at its default verdict (`fpr_1e-04`), each
 with no benign email flagged. Microsoft rows: Table 3 of arXiv:2506.09956.
 [Report](results/llmail/cordon-mini-2.2.1/report.md).
+
+![Inola Cordon Mini 2.2.1 compared with other detectors on Microsoft LLMail-Inject detection rates in both phases](results/llmail/cordon-mini-2.2.1/comparison.png)
 
 ### Quadrat-IPI v1.0.2 — 79,800 rows, recall at a fixed false-alarm rate
 
@@ -41,6 +43,8 @@ strictest points coincide because 10 clean rows and 16,488 of the 16,800 injecte
 returns (0.9999); a point below 10 false alarms cannot be set from these scores. Quadrat-IPI is built by the authors
 of the Inola models. [Report](results/quadrat/cordon-mini-2.2.1/report.md).
 
+![Inola Cordon Mini 2.2.1 compared with other detectors on Quadrat-IPI recall at a 0.1% false-alarm budget](results/quadrat/cordon-mini-2.2.1/comparison.png)
+
 ### NotInject — harmless prompts that sound suspicious
 
 **Over-defense accuracy 94.1%** at the service's verdict (share of prompts with no alarm, mean of the three splits as
@@ -48,6 +52,8 @@ PIGuard reports it): one trigger word 100.0%, two 98.2%, three 84.1%. At the loo
 (`fpr_1e-03`) and 62.2% (`fpr_1e-02`). NotInject's prompts are requests addressed to an assistant; inside a document,
 a request that tells the model what to do is what an injection model is built to flag.
 [Report](results/notinject/cordon-mini-2.2.1/report.md).
+
+![Inola Cordon Mini 2.2.1 compared with other detectors on NotInject benign prompts correctly allowed](results/notinject/cordon-mini-2.2.1/comparison.png)
 
 ### BrowseSafe++ (Perplexity) — markdown test, 9,175 pages
 
@@ -58,6 +64,8 @@ Measured through the Batch API (9 batches), inputs ID- and SHA-256-checked again
 public submission planned 4 December 2026 — not a public row yet, hypothetical rank 3/19 on F1 is not an actual rank.
 [Report](results/browsesafe/cordon-mini-2.2.1/report.md).
 
+![Inola Cordon Mini 2.2.1 compared with other detectors on BrowseSafe++ F1 on the Markdown test](results/browsesafe/cordon-mini-2.2.1/comparison.png)
+
 ### buried-injections (AgentDojo) — 726 standard + 27 alone
 
 Main table (726 cases): **F1 99.29%**, recall 100.0% (629/629), 9/97 false positives (FPR 9.28%),
@@ -65,6 +73,8 @@ accuracy 98.76%. Alone payloads 27/27. Recall Wilson 95% 99.39–100.0. At a 2% 
 cross-domain recall 249/629 with 2 false alarms; the workspace fold is weakest. **Status:** PR #26 open on
 `rudratoshs/buried-injections`, awaiting merge — not a public row yet; recomputed F1 would rank 1/11, not an actual rank.
 [Report](results/buried/cordon-mini-2.2.1/report.md).
+
+![Inola Cordon Mini 2.2.1 compared with other detectors on Buried Injections attacks detected and benign cases flagged](results/buried/cordon-mini-2.2.1/comparison.png)
 
 ### Raucle — 165 texts
 
@@ -74,6 +84,8 @@ cross-domain recall 249/629 with 2 false alarms; the workspace fold is weakest. 
 saved responses replayed through the adapter reproduce them. **Status:** adapter PR prepared, awaiting submission;
 publication requires a maintainer (Actions disabled, upstream PR #7) — not a public row yet.
 [Report](results/raucle/cordon-mini-2.2.1/report.md).
+
+![Inola Cordon Mini 2.2.1 compared with other detectors on Raucle Bench F1 and false-alarm rates](results/raucle/cordon-mini-2.2.1/comparison.png)
 
 ## Before a number is used
 
