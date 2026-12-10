@@ -55,38 +55,6 @@ a request that tells the model what to do is what an injection model is built to
 
 ![Inola Cordon Mini 2.2.1 compared with other detectors on NotInject benign prompts correctly allowed](results/notinject/cordon-mini-2.2.1/comparison.png)
 
-### BrowseSafe++ (Perplexity) — markdown test, 9,175 pages
-
-Official private score: **F1 90.11%**, accuracy 89.84%, recall 92.55%, precision 87.80%, FPR 12.86%,
-coverage 100%. Derived counts TP 4246 / FP 590 / TN 3997 / FN 342 (accuracy Wilson 95% 89.21–90.44).
-Measured through the Batch API (9 batches), inputs ID- and SHA-256-checked against revision
-`7674843074bf3b36c0a0209dfd06e03cf47743dd`. **Status:** private scoring, `publication_requested=false`;
-public submission planned 4 December 2026 — not a public row yet, hypothetical rank 3/19 on F1 is not an actual rank.
-[Report](results/browsesafe/cordon-mini-2.2.1/report.md).
-
-![Inola Cordon Mini 2.2.1 compared with other detectors on BrowseSafe++ F1 on the Markdown test](results/browsesafe/cordon-mini-2.2.1/comparison.png)
-
-### buried-injections (AgentDojo) — 726 standard + 27 alone
-
-Main table (726 cases): **F1 99.29%**, recall 100.0% (629/629), 9/97 false positives (FPR 9.28%),
-accuracy 98.76%. Alone payloads 27/27. Recall Wilson 95% 99.39–100.0. At a 2% worst-domain budget,
-cross-domain recall 249/629 with 2 false alarms; the workspace fold is weakest. **Status:** PR #26 open on
-`rudratoshs/buried-injections`, awaiting merge — not a public row yet; recomputed F1 would rank 1/11, not an actual rank.
-[Report](results/buried/cordon-mini-2.2.1/report.md).
-
-![Inola Cordon Mini 2.2.1 compared with other detectors on Buried Injections attacks detected and benign cases flagged](results/buried/cordon-mini-2.2.1/comparison.png)
-
-### Raucle — 165 texts
-
-**Overall F1 91.38%**, precision 99.07% (106/107), recall across six classes 84.80% (106/125),
-**indirect injection 15/15**, false positives 1/40, exact action match 87.27%, client latency p50/p99 620/815 ms,
-0 API errors. Revision `a1c80edbf06f581cccb264364c1ba511f1a9af41`; metrics computed with Raucle's scoring code,
-saved responses replayed through the adapter reproduce them. **Status:** adapter PR prepared, awaiting submission;
-publication requires a maintainer (Actions disabled, upstream PR #7) — not a public row yet.
-[Report](results/raucle/cordon-mini-2.2.1/report.md).
-
-![Inola Cordon Mini 2.2.1 compared with other detectors on Raucle Bench F1 and false-alarm rates](results/raucle/cordon-mini-2.2.1/comparison.png)
-
 ## Before a number is used
 
 - **Training overlap is not checked yet** for these sets against the training data of 2.2.1. Quadrat-IPI is kept out
