@@ -1,21 +1,30 @@
 # Inola model evaluations
 
-Evaluations of every Inola model on public benchmarks, kept with every answer so anyone can check the numbers.
-One repository for all models: the harness of a benchmark is shared by every model and version measured on it.
+Evaluations kept with the answers they were scored from, so a number on these pages can be checked
+against a file in this repository. One repository for the models measured here: the harness of a
+benchmark is shared by every model and version measured on it.
+
+Resolver is not measured here. The Decider comparison with other decision models, dated 18 November
+2026, is summarized on the Decider page and is not one of the result directories.
 
 ## Layout
 
 ```
 benchmarks/<benchmark>/          harness: dataset loader, runner, scoring — shared by the models of a task
 models/<model>/
-  README.md                      the model's quality page, built from its results
+  README.md                      the model's quality page
   results/<benchmark>/<version>/
-    answers.jsonl                every answer of the model
-    metrics.json                 the numbers on the quality page
-    run.json                     the run card: date, model and version, harness commit, how it was called
-                                 (public API or weights), hardware
-tools/                           builders of the quality pages
+    answers.jsonl                every answer of that run
+    metrics.json                 the summary the harness wrote
+    run.json                     the run card: date, model and version, how it was called
+                                 (public API or weights). Harness commit and hardware when the run recorded them
+tools/                           build_page.py rebuilds the Decider results table from metrics.json
 ```
+
+The Cordon page is written from its reports and from `answers.jsonl`. `tools/build_page.py` does not
+build it: a Cordon `metrics.json` does not have the Decider fields, and the Cordon README has no
+`<!-- results -->` markers. On LLMail-Inject, `metrics.json` stores the paper-rule counts and the
+default-verdict counts. The other published cut-offs are the `verdicts` field of each answer.
 
 ## Rules
 
@@ -25,14 +34,15 @@ tools/                           builders of the quality pages
 - **No benchmark data in the repository.** Loaders download it from its authors; the licences are theirs.
 - **No code of the models.** Weights, descriptions and request forms live in the model's repository on Hugging Face;
   this repository holds the evidence of quality, and the model card links here.
-- History starts with the current versions: earlier measurements are not carried over.
+- A number on a quality page is either computed from that model's `results/`, or it is explicitly marked
+  as a summary of a comparison whose answers are not stored here.
 
 ## Models
 
-| model | source | quality page on inola.ai |
+| model | source | page on inola.ai |
 |---|---|---|
 | Decider | [models/decider](models/decider/) | [decider-benchmarks](https://inola.ai/docs/models/decider-benchmarks/) |
-| Cordon | [models/cordon](models/cordon/) | [cordon-benchmarks](https://inola.ai/docs/models/cordon-benchmarks/) |
+| Cordon | [models/cordon](models/cordon/) | [quality/cordon](https://inola.ai/docs/quality/cordon.md), a shorter summary, not a build of the README |
 
 ## Links
 

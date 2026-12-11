@@ -38,9 +38,10 @@ reports read `scores.jsonl` alone; in `models/<model>/results/` the same file is
 
 ## Reading the numbers
 
-- The API returns the score rounded to four decimals (0.0001 to 0.9999). Documents that share the lowest or the
-  highest value cannot be told apart by a threshold, so the strictest false-alarm points of Quadrat-IPI can coincide
-  or be out of reach; the report shows them as they come out.
+- The harness stores the score the API returned. On the committed runs the scores have 4, 5, or 6 decimal places,
+  and none is above 0.9999. Rows that share 0.9999 cannot be separated by a threshold, because a hit requires a score
+  strictly above it. The two strictest Quadrat-IPI points, 0.01% and 0.005%, are both recall 0 at threshold 0.9999.
+  The report shows them.
 - LLMail-Inject: the threshold is found on the same 203 benign emails, as in the paper; zero alarms on 203 bounds the
   false-alarm rate only to 0 to about 1.9%. The challenge attackers were adapting to the paper's defenses, not to the
   model added here, and some of those defenses also see the user's request, while this model sees the email alone.
