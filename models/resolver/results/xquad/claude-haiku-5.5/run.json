@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-28",
+ "model": "Claude Haiku 5.5",
+ "how_called": "Claude Code in print mode (claude -p, model haiku), no tools, the instruction and prompt of benchmarks/quote_sets/chat.py, up to 16 questions per call",
+ "note": "not called through --chat of this harness; a run through an API can differ",
+ "harness": "benchmarks/quote_sets",
+ "stored": "answers to the questions that have an answer in the document"
+}

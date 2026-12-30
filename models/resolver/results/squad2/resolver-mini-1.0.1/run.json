@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-30",
+ "model": "Inola Resolver mini",
+ "version": "1.0.1",
+ "how_called": "public API https://api.inola.ai (POST /v1/infer), version pinned, one request per document with up to 16 questions",
+ "command": "python -m quote_sets run --api https://api.inola.ai --model resolver-mini --version 1.0.1 --workers 4",
+ "training_overlap": "exact text of the documents searched in the training and selection files; the questions found are in ../excluded_ids.json",
+ "harness": "benchmarks/quote_sets",
+ "stored": "answers to the questions that have an answer in the document"
+}
