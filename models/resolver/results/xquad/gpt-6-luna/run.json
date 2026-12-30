@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-29 to 2026-12-30",
+ "model": "GPT-6 Luna",
+ "how_called": "OpenRouter Batch API, reasoning effort minimal, at most 800 completion tokens, the instruction and prompt of benchmarks/quote_sets/chat.py, up to 16 questions per request",
+ "note": "sent as batches; --chat of this harness sends the same messages one by one",
+ "harness": "benchmarks/quote_sets",
+ "stored": "answers to the questions that have an answer in the document"
+}

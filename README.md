@@ -4,7 +4,7 @@ Evaluations kept with the answers they were scored from, so a number on these pa
 against a file in this repository. One repository for the models measured here: the harness of a
 benchmark is shared by every model and version measured on it.
 
-Resolver is not measured here. The Decider comparison with other decision models, dated 18 November
+The Decider comparison with other decision models, dated 18 November
 2026, is summarized on the Decider page and is not one of the result directories.
 
 ## Layout
@@ -21,6 +21,9 @@ models/<model>/
 tools/                           build_page.py rebuilds the Decider results table from metrics.json
 ```
 
+The Resolver results also hold the answers of the chat models it is compared with, one directory per model. Its table is computed by
+`python -m quote_sets compare`.
+
 The Cordon page is written from its reports and from `answers.jsonl`. `tools/build_page.py` does not
 build it: a Cordon `metrics.json` does not have the Decider fields, and the Cordon README has no
 `<!-- results -->` markers. On LLMail-Inject, `metrics.json` stores the paper-rule counts and the
@@ -29,7 +32,7 @@ default-verdict counts. The other published cut-offs are the `verdicts` field of
 ## Rules
 
 - **A run is never overwritten.** Each model version has its own directory; a re-run is a new run card.
-- **Released versions only.** A version that users cannot call is not measured here.
+- **Released versions only.** A version that users cannot call has no results here.
 - **Through the public API where possible**, so a run can be repeated with any key.
 - **No benchmark data in the repository.** Loaders download it from its authors; the licences are theirs.
 - **No code of the models.** Weights, descriptions and request forms live in the model's repository on Hugging Face;
@@ -42,6 +45,7 @@ default-verdict counts. The other published cut-offs are the `verdicts` field of
 | model | source | page on inola.ai |
 |---|---|---|
 | Decider | [models/decider](models/decider/) | [decider-benchmarks](https://inola.ai/docs/models/decider-benchmarks/) |
+| Resolver | [models/resolver](models/resolver/) | |
 | Cordon | [models/cordon](models/cordon/) | [quality/cordon](https://inola.ai/docs/quality/cordon.md), a shorter summary, not a build of the README |
 
 ## Links
